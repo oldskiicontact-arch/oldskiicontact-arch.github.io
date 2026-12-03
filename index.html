@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>old.skii</title>
+<meta name="description" content="old.skii: dwie gadające narty, Ostry i Zjazd, w krótkich rolkach o sprzęcie, stokach i historii narciarstwa. Każda liczba ze źródłem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: wesoły plakat kanału o nartach, ale porządny jak dobra naklejka
+   IDEA   arkusz naklejek i karnet narciarski: biała obwódka, granatowy kontur, cień jak w logo
+   PICTURE stok w kolorach logo, na nim Ostry i Zjazd przed dużą naklejką old.skii
+   COLOUR krem z logo jako tło, beż śniegu, granat do tekstu, niebieski z logo, czerwony tylko jako akcent
+   TYPE   Alfa Slab One (litery OLDSKII) + Oswald (jak EST. 2025) + Karla do czytania
+   LAYOUT laptop: tytuł obok sceny w jednym pasie; telefon: tytuł, scena, przyciski; dalej pasy na całą szerokość */
+:root{color-scheme:light;--krem:#ECE9D3;--jasny:#F5F8EC;--bez:#CFC6A6;--granat:#0B1C27;--lupek:#3B515A;--nieb:#549CB4;--gleb:#3C849C;--lod:#BFE3EA;--czer:#C8473D;--cien:6px 7px 0 var(--gleb)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--krem);color:var(--granat);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:24px}
+p{margin:0 0 14px;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.lbl{font:700 15px/1.2 Oswald,sans-serif;letter-spacing:.04em;color:var(--gleb)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:14px;border:3px solid var(--granat);background:var(--jasny);color:var(--granat);font:700 17px/1 Oswald,sans-serif;letter-spacing:.03em;text-decoration:none;box-shadow:0 0 0 4px #fff,var(--cien);transition:transform .15s}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--czer);outline-offset:4px}
+.btn.ciem{background:var(--granat);color:var(--krem)}
+.btn svg{width:22px;height:22px;flex:none}
+/* naklejka: biała obwódka, granatowy kontur, niebieski cień */
+.nakl{background:var(--jasny);border:4px solid var(--granat);border-radius:22px;box-shadow:0 0 0 7px #fff,10px 12px 0 7px rgba(60,132,156,.55)}
+/* nawigacja */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--krem) 92%,transparent);backdrop-filter:blur(8px);border-bottom:3px solid var(--granat)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.marka{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 26px/1 "Alfa Slab One",serif}
+.marka img{width:52px;height:auto;transition:transform .3s}
+.marka:hover img{transform:rotate(-8deg) scale(1.06)}
+.menu{display:flex;gap:6px 22px;flex-wrap:wrap;margin-left:auto;font:700 16px/1 Oswald,sans-serif;letter-spacing:.03em}
+.menu a{text-decoration:none;padding:12px 2px;border-bottom:3px solid transparent}
+.menu a:hover{border-color:var(--czer)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .txt{padding-bottom:clamp(40px,7vw,110px);position:relative;z-index:2}
+.hero h1 span{display:block;font-size:.62em;margin-top:.25em;color:var(--lupek)}
+.hero p{font-size:19px;margin-top:20px}
+.akcje{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px}
+.scena{position:relative;aspect-ratio:1/0.92;min-height:340px}
+.scena svg{position:absolute;inset:0;width:100%;height:100%}
+.scena .logo{position:absolute;left:50%;top:4%;width:56%;transform:translateX(-50%) rotate(-5deg);filter:drop-shadow(0 14px 18px rgba(11,28,39,.35))}
+.scena .p{position:absolute;bottom:3%;height:58%;width:auto;filter:drop-shadow(0 10px 8px rgba(11,28,39,.25))}
+.scena .o{left:3%}
+.scena .z{right:3%;height:63%}
+/* karnety serii */
+.serie{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px;margin-top:34px}
+@media (min-width:1100px){.serie{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}}
+.karnet{position:relative;padding:22px 22px 20px 34px;border-radius:18px}
+.karnet::before{content:"";position:absolute;left:12px;top:16px;bottom:16px;border-left:4px dotted var(--bez)}
+.karnet .kod{font:400 25px/1 "Alfa Slab One",serif;color:var(--jasny);background:var(--granat);display:inline-block;padding:8px 12px 6px;border-radius:10px;margin-bottom:12px}
+.karnet.fast .kod{background:var(--czer)}
+.karnet.geek .kod{background:var(--gleb)}
+.karnet.place .kod{background:var(--lupek)}
+.karnet.advent .kod{background:var(--czer)}
+.karnet p{font-size:16px;margin:0}
+.karnet small{display:block;margin-top:10px;font:700 14px/1.2 Oswald,sans-serif;color:var(--lupek)}
+/* twórcy */
+.tworcy{background:var(--bez)}
+.tworcy .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.duet{display:flex;align-items:flex-end;justify-content:center;gap:4%;padding:24px 10px 0}
+.duet img{height:clamp(220px,32vw,400px);width:auto}
+.duet img+img{height:clamp(250px,36vw,450px)}
+.cytat{font:400 clamp(22px,2.4vw,28px)/1.25 "Alfa Slab One",serif;margin:22px 0;padding:18px 22px}
+.zasady{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.zasady li{display:flex;gap:12px;align-items:flex-start}
+.zasady li::before{content:"✓";flex:none;width:30px;height:30px;border-radius:50%;background:var(--granat);color:var(--krem);display:grid;place-items:center;font-weight:700}
+/* ciekawostki */
+.glowa{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.strz{display:flex;gap:14px}
+.strz button{width:52px;height:52px;border-radius:50%;border:3px solid var(--granat);background:var(--jasny);font:700 24px/1 Oswald,sans-serif;cursor:pointer;box-shadow:0 0 0 4px #fff}
+.tor{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 12px 34px;margin:0 -12px;scrollbar-width:thin}
+.fakt{flex:0 0 min(360px,84vw);scroll-snap-align:start;padding:26px;display:flex;flex-direction:column}
+.fakt .rok{font:400 46px/1 "Alfa Slab One",serif;color:var(--czer);margin-bottom:10px}
+.fakt h3{margin-bottom:12px}
+.fakt p{font-size:16px}
+.fakt .zr{margin-top:auto;font-size:13px;color:var(--lupek);border-top:2px dashed var(--bez);padding-top:10px}
+/* sklep */
+.sklep{background:var(--granat);color:var(--krem);position:relative;overflow:hidden}
+.sklep-gora{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.sklep img{height:clamp(170px,20vw,250px);width:auto;transform:rotate(6deg);filter:drop-shadow(0 12px 14px rgba(0,0,0,.4))}
+.sklep h2{color:var(--krem)}
+.sklep .lbl{color:var(--lod)}
+.okna{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px;margin-top:34px}
+.okno{position:relative;color:var(--granat);padding:24px 24px 22px;display:flex;flex-direction:column}
+.okno .nr{font:700 15px/1 Oswald,sans-serif;letter-spacing:.04em;color:var(--gleb);margin-bottom:10px}
+.okno .rabat{position:absolute;top:-18px;right:-12px;width:78px;height:78px;border-radius:50%;background:var(--czer);color:var(--jasny);border:4px solid var(--granat);box-shadow:0 0 0 5px #fff;display:grid;place-items:center;font:400 21px/1 "Alfa Slab One",serif;transform:rotate(10deg)}
+.okno h3{font-size:22px;padding-right:56px;margin-bottom:8px}
+.okno .opis{font-size:16px;margin-bottom:12px}
+.okno .cena{font:400 34px/1 "Alfa Slab One",serif;margin:auto 0 8px;white-space:nowrap}
+.okno .cena s{font:500 18px/1 Oswald,sans-serif;color:var(--lupek);margin-left:8px;text-decoration-color:var(--czer);text-decoration-thickness:2px}
+.okno .drob{font-size:13px;color:var(--lupek);margin-bottom:16px}
+.okno .btn{align-self:flex-start;background:var(--granat);color:var(--krem)}
+.uwaga{margin-top:30px;font-size:15px;color:var(--lod);max-width:80ch}
+/* kontakt */
+.kontakt .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.mail{font:400 clamp(20px,2.6vw,30px)/1.2 "Alfa Slab One",serif;overflow-wrap:anywhere;padding:20px 24px;margin:18px 0 0}
+footer{border-top:3px solid var(--granat);padding:26px max(5vw,16px);font:500 15px/1.4 Oswald,sans-serif}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+/* wychylające się narty */
+.zerk{position:fixed;bottom:-6px;z-index:30;width:clamp(120px,15vw,190px);pointer-events:none;transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
+.zerk.prawa{right:0;transform:translate(110%,0) rotate(-18deg)}
+.zerk.lewa{left:0;transform:translate(-110%,0) rotate(18deg)}
+.zerk.prawa.jest{transform:translate(28%,0) rotate(-14deg)}
+.zerk.lewa.jest{transform:translate(-28%,0) rotate(14deg)}
+.dymek{position:absolute;bottom:70%;width:max-content;max-width:200px;padding:10px 14px;font:700 16px/1.25 Oswald,sans-serif;border-radius:14px}
+.zerk img{display:none}
+.zerk img.on{display:block}
+.dymek{opacity:0;transition:opacity .25s .35s}
+.zerk.jest .dymek{opacity:1}
+.prawa .dymek{right:62%}
+.lewa .dymek{left:62%}
+@media (prefers-reduced-motion:reduce){.zerk,.btn,.marka img{transition:none}html{scroll-behavior:auto}}
+@media (max-width:860px){.hero .wrap,.tworcy .wrap,.kontakt .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.scena{max-width:560px;margin:0 auto;width:100%}}
+@media (max-width:600px){.menu{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:20px;scrollbar-width:none}.menu a{flex:none;padding:10px 2px}nav .wrap{gap:4px}.marka{font-size:22px}.sklep-gora{grid-template-columns:minmax(0,1fr)}.sklep img{justify-self:center}.zerk{width:88px}.dymek{max-width:140px;font-size:14px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Główne">
+  <div class="wrap">
+    <a class="marka" href="#start"><img src="img/logo.png" alt="Logo old.skii">old.skii</a>
+    <div class="menu">
+      <a href="#serie">Rolki</a>
+      <a href="#tworcy">Twórcy</a>
+      <a href="#ciekawostki">Ciekawostki</a>
+      <a href="#sklep">Sklep</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="start">
+  <div class="wrap">
+    <div class="txt">
+      <h1>Dwie narty gadają o nartach. <span>Ty się śmiejesz i wiesz więcej.</span></h1>
+      <p>Krótkie rolki o sprzęcie, stokach i historii narciarstwa. Prowadzą je Ostry i Zjazd, czyli my w wersji z goglami. Każda liczba ma źródło.</p>
+      <div class="akcje">
+        <a class="btn ciem" href="https://www.instagram.com/old.skii/" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+        <a class="btn" href="https://www.tiktok.com/@old.skii" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 3h3a4.6 4.6 0 0 0 3.5 3.6v3.1a7.7 7.7 0 0 1-3.6-1.1v6.5A6.1 6.1 0 1 1 11.3 9v3.2a2.9 2.9 0 1 0 3.2 2.9Z"/></svg>
+          TikTok
+        </a>
+      </div>
+    </div>
+    <div class="scena" aria-label="Ostry i Zjazd na stoku przed naklejką old.skii">
+      <svg viewBox="0 0 600 552" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="niebo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3EA"/><stop offset="1" stop-color="#ECE9D3"/></linearGradient>
+          <linearGradient id="snieg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F8EC"/><stop offset="1" stop-color="#CFC6A6"/></linearGradient>
+        </defs>
+        <rect width="600" height="552" fill="url(#niebo)" rx="28"/>
+        <path d="M-10 330 L95 205 L160 262 L262 140 L360 250 L430 190 L610 330 Z" fill="#9FC3D0"/>
+        <path d="M-10 380 L120 250 L190 310 L300 200 L410 320 L500 255 L610 360 L610 552 L-10 552 Z" fill="#549CB4"/>
+        <path d="M300 200 L338 241 L318 236 L300 252 L283 236 L264 240 Z M120 250 L150 280 L132 277 L120 290 L107 278 L95 278 Z M500 255 L528 281 L512 279 L500 290 L488 279 L474 281 Z" fill="#F5F8EC"/>
+        <path d="M-10 452 C 140 400, 300 430, 610 380 L610 552 L-10 552 Z" fill="url(#snieg)"/>
+        <path d="M-10 490 C 200 450, 380 470, 610 440" stroke="#fff" stroke-width="6" fill="none" opacity=".7"/>
+        <g fill="#0B1C27">
+          <path d="M70 420 l-16 34 h11 l-13 26 h36 l-13 -26 h11 Z"/><rect x="66" y="480" width="8" height="10"/>
+          <path d="M540 392 l-14 30 h10 l-12 24 h32 l-12 -24 h10 Z"/><rect x="536" y="446" width="8" height="9"/>
+        </g>
+      </svg>
+      <img class="logo" src="img/logo.png" alt="Naklejka old.skii, EST. 2025">
+      <img class="p o" src="img/ostry_ekscytacja.png" alt="Ostry: kremowa narta z goglami, kępką włosów i kubkiem grzańca">
+      <img class="p z" src="img/zjazd_ekscytacja.png" alt="Zjazd: kremowa narta z goglami i niebieskimi rękawicami">
+    </div>
+  </div>
+</header>
+
+<section class="band" id="serie">
+  <div class="wrap">
+    <div class="lbl">Rolki</div>
+    <h2>Pięć serii, jeden stok</h2>
+    <p style="margin-top:14px">Rolki są krótkie i konkretne: hook, liczby na planszy, puenta. Nowe wrzucamy kilka razy w tygodniu na Instagram i TikTok.</p>
+    <div class="serie">
+      <article class="karnet fast nakl"><div class="kod">FAST SHOT</div><p>Jedno porównanie albo jedna liczba, szybko i do śmiechu.</p><small>ok. pół minuty</small></article>
+      <article class="karnet geek nakl"><div class="kod">GEEK SHOT</div><p>Sprzęt na serio: taliowanie, promienie, dobór nart, serwis.</p><small>do minuty</small></article>
+      <article class="karnet place nakl"><div class="kod">PLACE SHOT</div><p>Miejscówki: gdzie już jeździmy, ile kosztuje dzień, co się opłaca.</p><small>ok. 40 s</small></article>
+      <article class="karnet nakl"><div class="kod">STORY SHOT</div><p>Historie marek i wynalazków, od balii do prania po Puchar Świata.</p><small>do półtorej minuty</small></article>
+      <article class="karnet advent nakl"><div class="kod">ADVENT SHOT</div><p>Kalendarz adwentowy: codziennie jedna promocja na sprzęt narciarski.</p><small>1-24 grudnia</small></article>
+    </div>
+  </div>
+</section>
+
+<section class="band tworcy" id="tworcy">
+  <div class="wrap">
+    <div class="duet">
+      <img src="img/ostry_smiech.png" alt="Ostry się śmieje">
+      <img src="img/zjazd_podejrzliwy.png" alt="Zjazd unosi brew z ręką na biodrze">
+    </div>
+    <div>
+      <div class="lbl">Twórcy</div>
+      <h2>Dwóch kumpli, dwie deski, jedna pasja</h2>
+      <p style="margin-top:16px">Za kontem stoi dwóch kumpli, którzy najchętniej gadaliby o nartach cały sezon. W rolkach gramy siebie: Ostry i Zjazd to my, tylko zamienieni w narty. Nie ma u nas mądrego i luzaka. Raz liczby podaje jeden, raz drugi, a obaj lubią się kłócić.</p>
+      <div class="cytat nakl">„Rok bez nart? To jak jazda na rowerze.” „Twoje uda mają inne zdanie.”</div>
+      <ul class="zasady">
+        <li>Każda liczba w rolce ma źródło, a źródła podajemy w opisie.</li>
+        <li>Ceny podajemy tylko z datą, bo jutro mogą być inne.</li>
+        <li>Nie ogłaszamy zwycięzcy, jeśli sami czegoś nie testowaliśmy.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ciekawostki">
+  <div class="wrap">
+    <div class="glowa">
+      <div>
+        <div class="lbl">Z naszych rolek</div>
+        <h2>Tego nie wiedziałeś</h2>
+      </div>
+      <div class="strz">
+        <button type="button" id="wstecz" aria-label="Poprzednia ciekawostka">‹</button>
+        <button type="button" id="dalej" aria-label="Następna ciekawostka">›</button>
+      </div>
+    </div>
+    <div class="tor" id="tor" tabindex="0" aria-label="Ciekawostki, przewijane w bok">
+      <article class="fakt nakl"><div class="rok">1934</div><h3>Orczyk jest starszy niż krzesełko</h3><p>Pierwszy orczyk ruszył w grudniu 1934 w Davos, zbudowany przez Ernsta Constama. Krzesełko przyszło dwa lata później, w Sun Valley w USA, a wymyślił je inżynier od kolei.</p><div class="zr">Źródła: DPMA (niemiecki urząd patentowy), Union Pacific</div></article>
+      <article class="fakt nakl"><div class="rok">2×</div><h3>Orczyk na dwie osoby to był hit</h3><p>Na początku orczyk był pojedynczy. Po pierwszym sezonie dorobiono drugie ramię i wyciąg woził dwa razy więcej ludzi. W reklamach nazywano go „Sie + Er”, czyli „ona i on”.</p><div class="zr">Źródła: DPMA, Südostschweiz</div></article>
+      <article class="fakt nakl"><div class="rok">30%</div><h3>Zielonej trasy nie ma w polskich przepisach</h3><p>Polskie rozporządzenie zna tylko trasy niebieskie, czerwone i czarne. Niebieska może mieć u nas maksymalnie 30% spadku, a w Tyrolu do 25%.</p><div class="zr">Źródła: Dz.U. 2011 nr 295 poz. 1752; Land Tirol</div></article>
+      <article class="fakt nakl"><div class="rok">1935</div><h3>Narty gięte nad balią do prania</h3><p>Josef Stöckli parował jesionowe deski nad balią swojej mamy i tak je wyginał. Pierwsza seria to 50 par. Dziś to ostatnia fabryka nart w Szwajcarii.</p><div class="zr">Źródło: stoeckli.ch, historia firmy</div></article>
+      <article class="fakt nakl"><div class="rok">1947</div><h3>Salomon zaczynał od krawędzi</h3><p>Salomon ruszył w Annecy od produkcji stalowych krawędzi do nart. Nordica w 1939 zaczynała od górskich butów, a Rossignol w 1907 od drewnianych nart w Voiron.</p><div class="zr">Źródła: Salomon, Nordica, grupa Rossignol</div></article>
+      <article class="fakt nakl"><div class="rok">8:00</div><h3>Muldy robimy my</h3><p>W nocy ratrak wyrównuje stok, więc rano jest sztruks. Każdy skręt spycha trochę śniegu na bok i po kilkuset przejazdach po południu rosną górki.</p><div class="zr">Z rolki FAST SHOT „Sztruks czy muldy?”</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band sklep" id="sklep">
+  <div class="wrap">
+    <div class="sklep-gora">
+      <div>
+        <div class="lbl">Sklep · kalendarz adwentowy</div>
+        <h2>Promocje z naszych okienek</h2>
+        <p style="margin-top:16px">Codziennie od 1 do 24 grudnia otwieramy w rolce jedno okienko z promocją na sprzęt narciarski. Rabat liczymy od najniższej ceny z 30 dni przed obniżką, a nie od ceny „katalogowej”.</p>
+      </div>
+      <img src="img/ostry_szok.png" alt="Ostry w szoku na widok cen">
+    </div>
+    <div class="okna">
+      <!-- PROMOCJE:START -->
+      <article class="okno nakl">
+        <div class="nr">Okienko 3</div>
+        <div class="rabat">-17%</div>
+        <h3>Gogle Salomon Radium ML Red (2024)</h3>
+        <p class="opis">Rocznik 2024.</p>
+        <p class="cena">329 zł <s>399 zł</s></p>
+        <p class="drob">Snowsport · cena z 3.12.2026 · przekreślona = najniższa z 30 dni</p>
+        <a class="btn" href="https://snowsport.pl/product-pol-77648-Gogle-Salomon-Radium-ML-Red-Univ-Mid-Red-2024.html" rel="noopener nofollow">Zobacz w sklepie</a>
+      </article>
+      <article class="okno nakl">
+        <div class="nr">Okienko 2</div>
+        <div class="rabat">-25%</div>
+        <h3>Buty Salomon Supra Dual Boa 120 (2026)</h3>
+        <p class="opis">Rozmiary 24-33,5.</p>
+        <p class="cena">1 999 zł <s>2 699 zł</s></p>
+        <p class="drob">Snowsport · cena z 2.12.2026 · przekreślona = najniższa z 30 dni</p>
+        <a class="btn" href="https://snowsport.pl/product-pol-81725-Buty-Salomon-Supra-Dual-Boa-120-Belug-2026.html" rel="noopener nofollow">Zobacz w sklepie</a>
+      </article>
+      <article class="okno nakl">
+        <div class="nr">Okienko 1</div>
+        <div class="rabat">-20%</div>
+        <h3>Narty Atomic Vantage 97 Ti + Warden 13 (2020)</h3>
+        <p class="opis">Rocznik 2020, all-mountain 97 mm pod butem. Dostępna długość: 180 cm.</p>
+        <p class="cena">2 399 zł <s>2 999 zł</s></p>
+        <p class="drob">Snowsport · cena z 1.12.2026 · przekreślona = najniższa z 30 dni</p>
+        <a class="btn" href="https://snowsport.pl/narty_atomic_vantage_97_ti_black_orange_plus_wiazania_warden_mnc_13_2020-p25245.html" rel="noopener nofollow">Zobacz w sklepie</a>
+      </article>
+      <!-- PROMOCJE:KONIEC -->
+    </div>
+    <p class="uwaga">Ceny i rozmiary z dnia sprawdzenia, mogą się zmienić: sprawdź w sklepie przed zakupem. Promocje są niesponsorowane, nie zarabiamy na tych linkach. Nasz własny sklep z Ostrym i Zjazdem: wkrótce.</p>
+  </div>
+</section>
+
+<section class="band kontakt" id="kontakt">
+  <div class="wrap">
+    <div>
+      <div class="lbl">Kontakt</div>
+      <h2>Współpraca, pytanie albo temat na rolkę?</h2>
+      <p style="margin-top:16px">Napisz do nas. Odpisujemy, a najlepsze pytania zamieniamy w odcinki.</p>
+      <p class="mail nakl"><a href="mailto:oldskiicontact@gmail.com">oldskiicontact@gmail.com</a></p>
+    </div>
+    <div class="akcje" style="justify-content:center">
+      <a class="btn ciem" href="https://www.instagram.com/old.skii/" rel="noopener">Instagram @old.skii</a>
+      <a class="btn" href="https://www.tiktok.com/@old.skii" rel="noopener">TikTok @old.skii</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 old.skii · dwie narty, dwóch kumpli</span>
+    <span>Głosy w rolkach: ElevenLabs. Filmy niesponsorowane.</span>
+  </div>
+</footer>
+
+<div class="zerk prawa" id="zerk" aria-hidden="true">
+  <div class="dymek nakl" id="dymek">Hej, tu jesteśmy!</div>
+  <img data-k="ostry_ekscytacja" src="img/ostry_ekscytacja.png" alt="">
+  <img data-k="zjazd_smiech" src="img/zjazd_smiech.png" alt="">
+  <img data-k="ostry_szok" src="img/ostry_szok.png" alt="">
+  <img data-k="zjazd_podejrzliwy" src="img/zjazd_podejrzliwy.png" alt="">
+  <img data-k="zjazd_ekscytacja" src="img/zjazd_ekscytacja.png" alt="">
+</div>
+
+<script>
+{
+  // ciekawostki: strzałki i klawiatura przewijają tor o jedną kartę
+  const tor = document.getElementById('tor');
+  const krok = (k) => {
+    const karta = tor.querySelector('.fakt');
+    tor.scrollBy({left: k * (karta ? karta.offsetWidth + 28 : 360), behavior: 'smooth'});
+  };
+  document.getElementById('wstecz').addEventListener('click', () => krok(-1));
+  document.getElementById('dalej').addEventListener('click', () => krok(1));
+  tor.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); krok(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); krok(-1); }
+  });
+
+  // Ostry i Zjazd wychylają się zza krawędzi przy każdej sekcji
+  const zerk = document.getElementById('zerk');
+  const dymek = document.getElementById('dymek');
+  const role = {
+    serie: {kto: 'ostry_ekscytacja', strona: 'lewa', tekst: 'Wybierz serię, ja biorę FAST!'},
+    tworcy: {kto: 'zjazd_smiech', strona: 'prawa', tekst: 'To my. Serio.'},
+    ciekawostki: {kto: 'ostry_szok', strona: 'lewa', tekst: 'Orczyk starszy od krzesełka?!'},
+    sklep: {kto: 'zjazd_podejrzliwy', strona: 'prawa', tekst: 'Patrz, -25% na buty!'},
+    kontakt: {kto: 'zjazd_ekscytacja', strona: 'prawa', tekst: 'Pisz śmiało!'}
+  };
+  let teraz = '', schowaj = 0;
+  const pokaz = (id) => {
+    const r = role[id];
+    if (!r || id === teraz) return;
+    teraz = id;
+    zerk.classList.remove('jest');
+    setTimeout(() => {
+      zerk.classList.remove('lewa', 'prawa');
+      zerk.classList.add(r.strona);
+      for (const im of zerk.querySelectorAll('img')) im.classList.toggle('on', im.dataset.k === r.kto);
+      dymek.textContent = r.tekst;
+      requestAnimationFrame(() => zerk.classList.add('jest'));
+      clearTimeout(schowaj);
+      schowaj = setTimeout(() => zerk.classList.remove('jest'), 3600);
+    }, 260);
+  };
+  const obserwator = new IntersectionObserver((wpisy) => {
+    for (const w of wpisy) if (w.isIntersecting) pokaz(w.target.id);
+  }, {threshold: 0.45});
+  for (const id of Object.keys(role)) {
+    const el = document.getElementById(id);
+    if (el) obserwator.observe(el);
+  }
+}
+</script>
+</body>
+</html>
