@@ -113,21 +113,21 @@ nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px m
 footer{border-top:3px solid var(--granat);padding:26px max(5vw,16px);font:500 15px/1.4 Oswald,sans-serif}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
 /* wychylające się narty */
-.zerk{position:fixed;bottom:-6px;z-index:30;width:clamp(120px,15vw,190px);pointer-events:none;transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
-.zerk.prawa{right:0;transform:translate(110%,0) rotate(-18deg)}
-.zerk.lewa{left:0;transform:translate(-110%,0) rotate(18deg)}
-.zerk.prawa.jest{transform:translate(28%,0) rotate(-14deg)}
-.zerk.lewa.jest{transform:translate(-28%,0) rotate(14deg)}
-.dymek{position:absolute;bottom:70%;width:max-content;max-width:200px;padding:10px 14px;font:700 16px/1.25 Oswald,sans-serif;border-radius:14px}
+/* wychylające się narty: małe, wyglądają od dołu z rogu ekranu (widać głowę i ręce), nie wchodzą na tekst */
+.zerk{position:fixed;bottom:0;z-index:30;width:clamp(70px,6.5vw,100px);pointer-events:none;transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+.zerk.prawa{right:max(10px,1.5vw);transform:translateY(105%) rotate(-6deg)}
+.zerk.lewa{left:max(10px,1.5vw);transform:translateY(105%) rotate(6deg)}
+.zerk.prawa.jest{transform:translateY(55%) rotate(-6deg)}
+.zerk.lewa.jest{transform:translateY(55%) rotate(6deg)}
 .zerk img{display:none}
 .zerk img.on{display:block}
-.dymek{opacity:0;transition:opacity .25s .35s}
+.dymek{position:absolute;top:-40px;width:max-content;max-width:180px;padding:6px 11px;font:700 14px/1.2 Oswald,sans-serif;border-radius:12px;border-width:3px;box-shadow:0 0 0 4px #fff,4px 5px 0 4px rgba(60,132,156,.5);opacity:0;transition:opacity .25s .35s}
 .zerk.jest .dymek{opacity:1}
-.prawa .dymek{right:62%}
-.lewa .dymek{left:62%}
+.prawa .dymek{right:0}
+.lewa .dymek{left:0}
 @media (prefers-reduced-motion:reduce){.zerk,.btn,.marka img{transition:none}html{scroll-behavior:auto}}
 @media (max-width:860px){.hero .wrap,.tworcy .wrap,.kontakt .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.scena{max-width:560px;margin:0 auto;width:100%}}
-@media (max-width:600px){.menu{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:20px;scrollbar-width:none}.menu a{flex:none;padding:10px 2px}nav .wrap{gap:4px}.marka{font-size:22px}.sklep-gora{grid-template-columns:minmax(0,1fr)}.sklep img{justify-self:center}.zerk{width:88px}.dymek{max-width:140px;font-size:14px}}
+@media (max-width:600px){.menu{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:20px;scrollbar-width:none}.menu a{flex:none;padding:10px 2px}nav .wrap{gap:4px}.marka{font-size:22px}.sklep-gora{grid-template-columns:minmax(0,1fr)}.sklep img{justify-self:center}.zerk{width:58px}.dymek{display:none}}
 </style>
 </head>
 <body>
@@ -357,7 +357,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
       dymek.textContent = r.tekst;
       requestAnimationFrame(() => zerk.classList.add('jest'));
       clearTimeout(schowaj);
-      schowaj = setTimeout(() => zerk.classList.remove('jest'), 3600);
+      schowaj = setTimeout(() => zerk.classList.remove('jest'), 3000);
     }, 260);
   };
   const obserwator = new IntersectionObserver((wpisy) => {
