@@ -107,6 +107,42 @@ nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px m
 .okno .drob{font-size:13px;color:var(--lupek);margin-bottom:16px}
 .okno .btn{align-self:flex-start;background:var(--granat);color:var(--krem)}
 .uwaga{margin-top:30px;font-size:15px;color:var(--lod);max-width:80ch}
+/* warunki */
+.warunki{background:var(--lod);position:relative}
+.warunki h2{margin:6px 0 14px}
+.kraje{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 30px}
+.kraje button{min-height:46px;padding:8px 18px;border-radius:14px;border:3px solid var(--granat);background:var(--jasny);color:var(--granat);font:700 17px/1 Oswald,sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:0 0 0 4px #fff;transition:transform .15s}
+.kraje button:hover{transform:translate(-2px,-2px)}
+.kraje button[aria-pressed="true"]{background:var(--granat);color:var(--krem)}
+.warunki-siatka{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.mapka{position:sticky;top:96px}
+.mapka-ramka{position:relative;padding:0;overflow:visible;background:var(--lod)}
+.mapka-ramka svg{display:block;width:100%;height:auto;border-radius:18px}
+.pin{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;padding:0;border-radius:50%;border:3px solid var(--granat);box-shadow:0 0 0 3px #fff,3px 4px 0 3px rgba(60,132,156,.55);cursor:pointer;background:#9aa6a8;transition:transform .15s}
+.pin:hover,.pin.akt{transform:scale(1.35);z-index:3}
+.pin.s0{background:var(--czer)}.pin.s1{background:#7FC3DA}.pin.s2{background:var(--nieb)}.pin.s3{background:var(--granat)}
+.pin .nm{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:var(--granat);color:var(--krem);font:700 13px/1 Oswald,sans-serif;padding:6px 9px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .15s}
+.pin:hover .nm,.pin.akt .nm,.pin:focus-visible .nm{opacity:1}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font:600 14px/1.2 Karla,sans-serif;color:var(--lupek)}
+.legenda i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--granat);vertical-align:-2px;margin-right:6px}
+.osrodki{display:grid;gap:22px}
+.os{padding:18px 20px 16px;border-radius:18px;scroll-margin-top:100px;transition:transform .2s}
+.os.akt{transform:translate(-3px,-3px)}
+.os-gora{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.os h3{font-size:21px}
+.os .wys{font:600 13px/1.2 Oswald,sans-serif;color:var(--lupek);letter-spacing:.03em;margin-top:4px}
+.os .temp{font:400 34px/1 "Alfa Slab One",serif;white-space:nowrap}
+.os .pog{font-size:14px;color:var(--lupek);text-align:right}
+.licz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+.licz div{background:var(--krem);border-radius:12px;padding:8px 10px}
+.licz b{display:block;font:400 22px/1.1 "Alfa Slab One",serif}
+.licz span{font:600 12px/1.2 Oswald,sans-serif;letter-spacing:.03em;color:var(--lupek)}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;color:var(--lupek);margin-bottom:12px}
+.prog span b{display:block;font:700 13px/1.3 Oswald,sans-serif;color:var(--granat)}
+.os .btn{min-height:40px;padding:6px 14px;font-size:15px;border-width:2px}
+.warunki .uwaga{color:var(--lupek);margin-top:34px}
+.warunki .uwaga a{color:var(--granat)}
+@media (max-width:900px){.warunki-siatka{grid-template-columns:minmax(0,1fr)}.mapka{position:static}}
 /* kontakt */
 .kontakt .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
 .mail{font:400 clamp(20px,2.6vw,30px)/1.2 "Alfa Slab One",serif;overflow-wrap:anywhere;padding:20px 24px;margin:18px 0 0}
@@ -139,6 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
       <a href="#serie">Rolki</a>
       <a href="#tworcy">Twórcy</a>
       <a href="#ciekawostki">Ciekawostki</a>
+      <a href="#warunki">Warunki</a>
       <a href="#sklep">Sklep</a>
       <a href="#kontakt">Kontakt</a>
     </div>
@@ -240,6 +277,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
       <article class="fakt nakl"><div class="rok">1947</div><h3>Salomon zaczynał od krawędzi</h3><p>Salomon ruszył w Annecy od produkcji stalowych krawędzi do nart. Nordica w 1939 zaczynała od górskich butów, a Rossignol w 1907 od drewnianych nart w Voiron.</p><div class="zr">Źródła: Salomon, Nordica, grupa Rossignol</div></article>
       <article class="fakt nakl"><div class="rok">8:00</div><h3>Muldy robimy my</h3><p>W nocy ratrak wyrównuje stok, więc rano jest sztruks. Każdy skręt spycha trochę śniegu na bok i po kilkuset przejazdach po południu rosną górki.</p><div class="zr">Z rolki FAST SHOT „Sztruks czy muldy?”</div></article>
     </div>
+  </div>
+</section>
+
+<section class="band warunki" id="warunki">
+  <div class="wrap">
+    <div class="lbl">Warunki na stokach</div>
+    <h2>Gdzie dziś jest śnieg?</h2>
+    <p>Pogoda i pokrywa śnieżna w najpopularniejszych ośrodkach: Polska, Austria, Włochy, Francja, Szwajcaria, Czechy i Słowacja. Wybierz kraj, kliknij kropkę na mapie albo kartę ośrodka. Otwarte trasy i kamery na żywo znajdziesz na oficjalnej stronie ośrodka (przycisk na karcie).</p>
+    <div class="kraje" id="kraje" role="group" aria-label="Wybierz kraj"></div>
+    <div class="warunki-siatka">
+      <div class="mapka">
+        <div class="mapka-ramka nakl" id="mapka"></div>
+        <div class="legenda" aria-label="Legenda: pokrywa śnieżna">
+          <span><i style="background:var(--czer)"></i>poniżej 10 cm</span>
+          <span><i style="background:#7FC3DA"></i>10–40 cm</span>
+          <span><i style="background:var(--nieb)"></i>40–100 cm</span>
+          <span><i style="background:var(--granat)"></i>powyżej 100 cm</span>
+          <span><i style="background:#9aa6a8"></i>brak danych</span>
+        </div>
+      </div>
+      <div class="osrodki" id="osrodki" aria-live="polite"></div>
+    </div>
+    <p class="uwaga" id="uwaga-warunki">Dane pogodowe: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0), model dla wysokości ośrodka. To prognoza modelowa, nie pomiar ze stoku: grubość śniegu może się różnić od tego, co zgłasza ośrodek (sztuczne naśnieżanie, ratrakowanie). Liczby na żywo, odświeżane co 15 minut. Mapy: Natural Earth (domena publiczna), teren z Terrain Tiles (SRTM, ETOPO1, EU-DEM © Copernicus). Przed wyjazdem zawsze sprawdź otwarte trasy u ośrodka.</p>
   </div>
 </section>
 
@@ -468,6 +528,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
     tworcy: {kto: 'zjazd_smiech', strona: 'prawa', tekst: 'To my. Serio.'},
     ciekawostki: {kto: 'ostry_szok', strona: 'lewa', tekst: 'Orczyk starszy od krzesełka?!'},
     sklep: {kto: 'zjazd_podejrzliwy', strona: 'prawa', tekst: 'Patrz, -25% na buty!'},
+    warunki: {kto: 'ostry_ekscytacja', strona: 'lewa', tekst: 'Sprawdź śnieg przed wyjazdem!'},
     kontakt: {kto: 'zjazd_ekscytacja', strona: 'prawa', tekst: 'Pisz śmiało!'}
   };
   let teraz = '', schowaj = 0;
@@ -493,6 +554,170 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
     const el = document.getElementById(id);
     if (el) obserwator.observe(el);
   }
+}
+</script>
+<script>
+{
+  const el = (t, k, txt) => { const e = document.createElement(t); if (k) e.className = k; if (txt != null) e.textContent = txt; return e; };
+  const NS = 'http://www.w3.org/2000/svg';
+  const kody = {0:'pogodnie',1:'prawie pogodnie',2:'częściowe zachmurzenie',3:'pochmurno',45:'mgła',48:'szadź',51:'mżawka',53:'mżawka',55:'mżawka',56:'marznąca mżawka',57:'marznąca mżawka',61:'słaby deszcz',63:'deszcz',65:'silny deszcz',66:'marznący deszcz',67:'marznący deszcz',71:'słaby śnieg',73:'śnieg',75:'silny śnieg',77:'ziarna śniegu',80:'przelotny deszcz',81:'przelotny deszcz',82:'ulewa',85:'przelotny śnieg',86:'silny śnieg',95:'burza',96:'burza z gradem',99:'burza z gradem'};
+  const dni = ['nd','pn','wt','śr','cz','pt','sb'];
+  const kl = (cm) => cm == null ? '' : cm < 10 ? 's0' : cm < 40 ? 's1' : cm < 100 ? 's2' : 's3';
+  const liczba = (v, m = 0) => v == null ? '–' : v.toFixed(m).replace('.', ',').replace('-0', '0');
+  let kraje = [], aktKraj = null;
+  const dane = {};
+
+  const lacz = document.getElementById('kraje');
+  const mapka = document.getElementById('mapka');
+  const lista = document.getElementById('osrodki');
+
+  async function pogoda(k) {
+    const klucz = 'ow_' + k.kod;
+    try {
+      const z = JSON.parse(sessionStorage.getItem(klucz) || 'null');
+      if (z && Date.now() - z.t < 15 * 60e3) return z.d;
+    } catch (e) {}
+    const o = k.osrodki;
+    const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + o.map(x => x.lat).join(',') + '&longitude=' + o.map(x => x.lon).join(',') +
+      '&elevation=' + o.map(x => x.h).join(',') + '&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&hourly=snow_depth,snowfall' +
+      '&daily=snowfall_sum,temperature_2m_max,temperature_2m_min&past_days=1&forecast_days=3&timezone=auto';
+    const r = await fetch(u);
+    if (!r.ok) throw new Error(r.status);
+    let d = await r.json();
+    if (!Array.isArray(d)) d = [d];
+    try { sessionStorage.setItem(klucz, JSON.stringify({t: Date.now(), d})); } catch (e) {}
+    return d;
+  }
+
+  function podsumuj(x) {
+    if (!x || !x.current) return null;
+    const godz = x.current.time.slice(0, 13) + ':00';
+    const i = x.hourly.time.indexOf(godz);
+    const g = x.hourly;
+    let glebokosc = i >= 0 && g.snow_depth[i] != null ? g.snow_depth[i] * 100 : null;
+    let nowy = 0;
+    if (i >= 0) for (let j = Math.max(0, i - 23); j <= i; j++) nowy += g.snowfall[j] || 0;
+    const prog = [1, 2, 3].map(j => ({dzien: x.daily.time[j], sn: x.daily.snowfall_sum[j], max: x.daily.temperature_2m_max[j], min: x.daily.temperature_2m_min[j]}));
+    return {t: x.current.temperature_2m, kod: x.current.weather_code, wiatr: x.current.wind_speed_10m, porywy: x.current.wind_gusts_10m, glebokosc, nowy, prog};
+  }
+
+  function rysujMape(k) {
+    mapka.textContent = '';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + k.w + ' ' + k.h);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Mapa: ' + k.nazwa + ' z ośrodkami narciarskimi');
+    svg.innerHTML = '<defs><clipPath id="kl"><path d="' + k.kraj + '"/></clipPath></defs>' +
+      '<rect width="' + k.w + '" height="' + k.h + '" fill="#BFE3EA"/>' +
+      '<path d="' + k.sasiedzi + '" fill="#E4DDBD" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path d="' + k.kraj + '" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>' +
+      '<image href="' + k.obraz + '" width="' + k.w + '" height="' + k.h + '" preserveAspectRatio="none" clip-path="url(#kl)"/>' +
+      '<path d="' + k.kraj + '" fill="none" stroke="#0B1C27" stroke-width="2.6" stroke-linejoin="round"/>';
+    mapka.appendChild(svg);
+    k.osrodki.forEach((o, n) => {
+      const b = el('button', 'pin');
+      b.type = 'button';
+      b.dataset.n = n;
+      b.style.left = o.px + '%';
+      b.style.top = o.py + '%';
+      b.setAttribute('aria-label', o.nazwa);
+      b.appendChild(el('span', 'nm', o.nazwa));
+      b.addEventListener('click', () => wybierz(n, true));
+      mapka.appendChild(b);
+    });
+  }
+
+  function karta(o, n, p) {
+    const c = el('article', 'os nakl');
+    c.dataset.n = n;
+    const gora = el('div', 'os-gora');
+    const lew = el('div');
+    lew.appendChild(el('h3', null, o.nazwa));
+    lew.appendChild(el('div', 'wys', 'wysokość modelu ok. ' + o.h + ' m'));
+    const pr = el('div');
+    pr.appendChild(el('div', 'temp', p ? liczba(p.t, 0) + '°C' : '–'));
+    pr.appendChild(el('div', 'pog', p ? (kody[p.kod] || '') : ''));
+    gora.append(lew, pr);
+    c.appendChild(gora);
+    const l = el('div', 'licz');
+    const w = (txt, v) => { const d = el('div'); d.appendChild(el('b', null, v)); d.appendChild(el('span', null, txt)); return d; };
+    l.append(w('śnieg leży', p && p.glebokosc != null ? liczba(p.glebokosc, 0) + ' cm' : '–'),
+             w('nowy w 24 h', p ? liczba(p.nowy, 1) + ' cm' : '–'),
+             w('wiatr', p ? liczba(p.wiatr, 0) + ' km/h' : '–'));
+    c.appendChild(l);
+    if (p) {
+      const pg = el('div', 'prog');
+      p.prog.forEach((d) => {
+        const s = el('span');
+        const dt = new Date(d.dzien + 'T12:00:00');
+        s.appendChild(el('b', null, dni[dt.getDay()] + ' ' + dt.getDate() + '.' + (dt.getMonth() + 1)));
+        s.appendChild(document.createTextNode(liczba(d.min, 0) + '…' + liczba(d.max, 0) + '°C, śnieg ' + liczba(d.sn, 1) + ' cm'));
+        pg.appendChild(s);
+      });
+      c.appendChild(pg);
+    } else {
+      c.appendChild(el('p', 'drob', 'Brak danych pogodowych w tej chwili. Sprawdź stronę ośrodka.'));
+    }
+    if (o.url) {
+      const a = el('a', 'btn ciem', 'Trasy i kamery ośrodka');
+      a.href = o.url; a.target = '_blank'; a.rel = 'noopener';
+      c.appendChild(a);
+    }
+    c.addEventListener('mouseenter', () => podswietl(n));
+    return c;
+  }
+
+  function podswietl(n) {
+    for (const e of document.querySelectorAll('.pin, .os')) e.classList.toggle('akt', e.dataset.n == n);
+  }
+  function wybierz(n, przewin) {
+    podswietl(n);
+    if (przewin) {
+      const c = lista.querySelector('.os[data-n="' + n + '"]');
+      if (c) c.scrollIntoView({behavior: 'smooth', block: 'center'});
+    }
+  }
+
+  function koloruj(k, pods) {
+    k.osrodki.forEach((o, n) => {
+      const pin = mapka.querySelector('.pin[data-n="' + n + '"]');
+      pin.classList.remove('s0', 's1', 's2', 's3');
+      const p = pods[n];
+      const kk = p ? kl(p.glebokosc) : '';
+      if (kk) pin.classList.add(kk);
+    });
+  }
+
+  async function pokaz(kod) {
+    const k = kraje.find(x => x.kod === kod);
+    aktKraj = kod;
+    for (const b of lacz.children) b.setAttribute('aria-pressed', b.dataset.kod === kod);
+    rysujMape(k);
+    lista.textContent = '';
+    const wstep = k.osrodki.map(() => null);
+    k.osrodki.forEach((o, n) => lista.appendChild(karta(o, n, null)));
+    let pods = wstep;
+    try {
+      if (!dane[kod]) dane[kod] = await pogoda(k);
+      pods = k.osrodki.map((o, n) => podsumuj(dane[kod][n]));
+    } catch (e) { /* zostają karty bez danych i linki do ośrodków */ }
+    if (aktKraj !== kod) return;
+    lista.textContent = '';
+    k.osrodki.forEach((o, n) => lista.appendChild(karta(o, n, pods[n])));
+    koloruj(k, pods);
+  }
+
+  fetch('warunki.json').then(r => r.json()).then(d => {
+    kraje = d;
+    d.forEach(k => {
+      const b = el('button', null, k.nazwa);
+      b.type = 'button';
+      b.dataset.kod = k.kod;
+      b.addEventListener('click', () => pokaz(k.kod));
+      lacz.appendChild(b);
+    });
+    pokaz(d[0].kod);
+  }).catch(() => { lista.textContent = 'Nie udało się wczytać listy ośrodków.'; });
 }
 </script>
 </body>
