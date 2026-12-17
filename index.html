@@ -222,6 +222,8 @@ body.bez-scrolla{overflow:hidden}
 .licz .glowny.sx{background:#E7E9E4}
 .pin.mod{border-style:dashed;opacity:.92}
 .pin.rap{box-shadow:0 0 0 3px #fff,0 0 0 6px #3E9B6B,3px 4px 0 6px rgba(60,132,156,.45)}
+.dymek.dlugi{top:auto;bottom:calc(100% - 4px);white-space:normal;width:max-content;max-width:min(270px,64vw);font-size:15px;line-height:1.25;padding:9px 13px}
+.zerk.prawa .dymek.dlugi{right:0}.zerk.lewa .dymek.dlugi{left:0}
 /* kontakt */
 .kontakt .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
 .mail{font:400 clamp(20px,2.6vw,30px)/1.2 "Alfa Slab One",serif;overflow-wrap:anywhere;padding:20px 24px;margin:18px 0 0}
@@ -633,7 +635,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
     tworcy: {kto: 'zjazd_smiech', strona: 'prawa', tekst: 'To my. Serio.'},
     ciekawostki: {kto: 'ostry_szok', strona: 'lewa', tekst: 'Orczyk starszy od krzesełka?!'},
     sklep: {kto: 'zjazd_podejrzliwy', strona: 'prawa', tekst: 'Patrz, -25% na buty!'},
-    warunki: {kto: 'ostry_ekscytacja', strona: 'lewa', tekst: 'Sprawdź śnieg przed wyjazdem!'},
     kontakt: {kto: 'zjazd_ekscytacja', strona: 'prawa', tekst: 'Pisz śmiało!'}
   };
   let teraz = '', schowaj = 0;
@@ -678,7 +679,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
   const rapTop = (r) => !r ? null : (r.gora || r.jedna || r.dol)[1];
   const czasPl = (iso) => new Date(iso).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'});
   const stary = (r) => !!r && (Date.now() - new Date(r.pobrano).getTime() > rapMeta.stare * 3600e3 || (r.data && Date.now() - new Date(r.data + 'T23:59:00').getTime() > 2 * 86400e3));
-  const wartoscPin = (n) => { const r = raporty[k.osrodki[n].nazwa]; if (r) return {v: rapTop(r), rap: true}; const g = pods[n] && pods[n].gora; return {v: g && g.sn != null ? g.sn : null, rap: false}; };
+  const wartoscPin = (n) => { const r = raporty[k.osrodki[n].nazwa]; if (r && !stary(r)) return {v: rapTop(r), rap: true}; const g = pods[n] && pods[n].gora; return {v: g && g.sn != null ? g.sn : null, rap: false}; };
 
   const lacz = document.getElementById('kraje');
   const box = document.getElementById('mapa-box');
@@ -734,7 +735,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
   let plansza = null;
   function zastosuj() {
     const W = mapka.clientWidth, H = mapka.clientHeight;
-    widok.z = Math.min(8, Math.max(1, widok.z));
+    widok.z = Math.min(6, Math.max(1, widok.z));
     widok.x = Math.min(0, Math.max(W * (1 - widok.z), widok.x));
     widok.y = Math.min(0, Math.max(H * (1 - widok.z), widok.y));
     plansza.style.transform = 'translate(' + widok.x + 'px,' + widok.y + 'px) scale(' + widok.z + ')';
@@ -744,7 +745,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
   function przybliz(f, cx, cy) {
     const W = mapka.clientWidth, H = mapka.clientHeight;
     cx = cx == null ? W / 2 : cx; cy = cy == null ? H / 2 : cy;
-    const nz = Math.min(8, Math.max(1, widok.z * f)), r = nz / widok.z;
+    const nz = Math.min(6, Math.max(1, widok.z * f)), r = nz / widok.z;
     widok.x = cx - (cx - widok.x) * r; widok.y = cy - (cy - widok.y) * r; widok.z = nz;
     zastosuj();
   }
@@ -979,7 +980,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
     if (wybrany >= 0) podswietl(wybrany);
   }
 
-  async function pokaz(kod) {
+  // Ostry albo Zjazd wyskakuje z boku i mówi, gdzie w danym kraju jest najwięcej śniegu
+  const GDZIE = {PL: 'W Polsce', AT: 'W Austrii', IT: 'We Włoszech', FR: 'We Francji', CH: 'W Szwajcarii', CZ: 'W Czechach', SK: 'Na Słowacji'};
+  const ZNAKI = [['ostry_ekscytacja', 'lewa'], ['zjazd_ekscytacja', 'prawa'], ['ostry_szok', 'lewa'], ['zjazd_smiech', 'prawa']];
+  let maskotkaN = 0, maskotkaCzas = 0;
+  function maskotka() {
+    const zerk = document.getElementById('zerk'), dymek = document.getElementById('dymek');
+    if (!zerk || !dymek || !k) return;
+    let best = -1, bv = -1;
+    k.osrodki.forEach((o, n) => { const w = wartoscPin(n); if (w.v != null && w.v > bv) { bv = w.v; best = n; } });
+    if (best < 0) return;
+    const o = k.osrodki[best], w = wartoscPin(best), r = w.rap ? raporty[o.nazwa] : null;
+    const [kto, strona] = ZNAKI[maskotkaN++ % ZNAKI.length];
+    const tekst = (GDZIE[k.kod] || 'Tu') + ' najwięcej śniegu: ' + o.nazwa + ', ' + (r ? fmt(r.gora || r.jedna || r.dol) : Math.round(w.v)) + ' cm (' + (w.rap ? 'raport ośrodka' : 'model pogody') + ')';
+    zerk.classList.remove('jest');
+    clearTimeout(maskotkaCzas);
+    setTimeout(() => {
+      zerk.classList.remove('lewa', 'prawa');
+      zerk.classList.add(strona);
+      for (const im of zerk.querySelectorAll('img')) im.classList.toggle('on', im.dataset.k === kto);
+      dymek.textContent = tekst;
+      dymek.classList.add('dlugi');
+      requestAnimationFrame(() => zerk.classList.add('jest'));
+      maskotkaCzas = setTimeout(() => { zerk.classList.remove('jest'); dymek.classList.remove('dlugi'); }, 7000);
+    }, 300);
+  }
+
+  async function pokaz(kod, kliknieto) {
     k = kraje.find(x => x.kod === kod);
     wybrany = -1; podglad.textContent = '';
     for (const b of lacz.children) b.setAttribute('aria-pressed', b.dataset.kod === kod);
@@ -1001,6 +1028,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
     if (k.kod !== kod) return;
     koloruj();
     odswiezListe();
+    if (kliknieto) maskotka();
   }
 
   document.querySelectorAll('[data-filtr]').forEach(b => b.addEventListener('click', () => {
@@ -1020,7 +1048,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
       const b = el('button', null, kr.nazwa);
       b.type = 'button';
       b.dataset.kod = kr.kod;
-      b.addEventListener('click', () => pokaz(kr.kod));
+      b.addEventListener('click', () => pokaz(kr.kod, true));
       lacz.appendChild(b);
     });
     pokaz(d[0].kod);

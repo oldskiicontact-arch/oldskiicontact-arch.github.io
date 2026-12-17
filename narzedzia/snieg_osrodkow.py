@@ -175,6 +175,53 @@ def alta_badia():
     return {"gora": para(r"Altezza neve a monte (\d+) cm()", s), "dol": para(r"Altezza neve a valle (\d+) cm()", s), "url": u}
 
 
+def kronplatz():
+    u = "https://www.kronplatz.com/pl/kronplatz/pogoda"
+    s = tekst(pobierz(u))
+    return {"dol": para(r"Stacja dolna Wysokość śniegu (\d+) cm()", s), "gora": para(r"Stacja góra Wysokość śniegu (\d+) cm()", s), "url": u}
+
+
+def cervinia():
+    u = "https://www.cervinia.it/meteo"
+    s = tekst(pobierz(u))
+    return {"dol": para(r"Breuil (\d+) cm()", s), "gora": para(r"Plateau Rosa (\d+) cm()", s), "url": u, "uwaga": "Breuil 2050 m / Plateau Rosa"}
+
+
+def _cm_fr(m):
+    v = m.group(1)
+    return [int(round(float(v) * (100 if m.group(0).rstrip().endswith("m de neige") and "cm" not in m.group(0) else 1)))] * 2
+
+
+def chamonix():
+    u = "https://www.chamonix.com/meteo"
+    s = tekst(pobierz(u))
+    dol = int(szukaj(r"Chamonix - 1042m .{0,40}?(\d+)cm de neige", s).group(1))
+    g = szukaj(r"Le Couvercle - 2758m .{0,40}?(\d+(?:\.\d+)?)(c?)m de neige", s)
+    gora = int(round(float(g.group(1)) * (1 if g.group(2) == "c" else 100)))
+    return {"dol": [dol, dol], "gora": [gora, gora], "url": u, "uwaga": "stacje pomiarowe Météo-France: 1042 m i 2758 m"}
+
+
+def val_disere():
+    u = "https://www.valdisere.com/live/enneigement/"
+    s = tekst(pobierz(u))
+    w = re.findall(r"Hauteur totale de neige (\d+) cm", s)
+    if len(w) < 2:
+        raise ValueError("brak dwóch odczytów")
+    return {"dol": [int(w[0])] * 2, "gora": [int(w[1])] * 2, "url": u, "uwaga": "stacje: 1850 m i 3000 m"}
+
+
+def ischgl():
+    u = "https://www.ischgl.com/en/winter/snow-report"
+    s = tekst(pobierz(u))
+    return {"gora": para(r"Idalp 2\.320 m (\d+) cm()", s), "dol": para(r"Ischgl 1\.400 m (\d+) cm()", s), "url": u, "uwaga": "Idalp 2320 m / Ischgl 1400 m"}
+
+
+def st_anton():
+    u = "https://www.skiarlberg.at/en/live-info"
+    s = tekst(pobierz(u))
+    return {"gora": para(r"Snow (\d+) cm on the mountain()", s), "url": u, "uwaga": "Ski Arlberg, na górze"}
+
+
 SS = "https://www.snow-space.com/de/winter"
 SNOW_SPACE = tal_berg(SS, r"Flachau Do\., \d+\.\d+\.\d+ Berg: \d+ cm Tal: (\d+) cm()", r"Flachau Do\., \d+\.\d+\.\d+ Berg: (\d+) cm()")
 ZRODLA = {
@@ -199,6 +246,12 @@ ZRODLA = {
     "Val Gardena": tal_berg("https://www.valgardena.it/de/winterurlaub-dolomiten/pisten-lifte-groeden/", r"Schneehöhe Tal: (\d+) cm()", r"Berg: (\d+) cm()"),
     "Alpe di Siusi": tal_berg("https://www.seiseralm.it/de/aktiv/winter/skifahren/skipisten.html", r"Schneehöhe Tal (\d+) cm()", r"Schneehöhe Berg (\d+) cm()"),
     "Livigno": livigno,
+    "Kronplatz": kronplatz,
+    "Cervinia": cervinia,
+    "Chamonix": chamonix,
+    "Val d'Isère": val_disere,
+    "Ischgl": ischgl,
+    "St. Anton am Arlberg": st_anton,
     "Alta Badia (Corvara)": alta_badia,
 }
 
