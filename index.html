@@ -205,6 +205,23 @@ body.bez-scrolla{overflow:hidden}
 .podglad .zamknij{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:3px solid var(--granat);background:#fff;font:700 16px/1 Oswald,sans-serif;cursor:pointer}
 .mapka.pelny .podp,.mapka.pelny .legenda{max-width:720px}
 @media (max-width:900px){.mapka{position:static}.warunki-siatka{grid-template-columns:minmax(0,1fr)}}
+.raport{margin:14px 0 10px;padding:12px 12px 6px;border:3px solid var(--granat);border-radius:16px;background:#E8F3EC}
+.raport.stary{background:#F6EFD6}
+.rap-gl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+.znacz{display:inline-block;padding:4px 10px;border-radius:8px;background:#3E9B6B;color:#fff;font:700 13px/1 Oswald,sans-serif;letter-spacing:.04em}
+.raport.stary .znacz{background:#B9892B}
+.znacz.model{background:#6C7B80}
+.rap-czas{font:600 12px/1.2 Karla,sans-serif;color:var(--lupek)}
+.licz.rap{margin:10px 0 6px}
+.licz.rap .glowny b{font-size:23px;white-space:nowrap}
+.rap-info{font-size:13px;color:var(--lupek);margin:0 0 6px}
+.bez-raportu{margin:14px 0 6px;font-size:14px;color:var(--lupek)}
+.model-maly{opacity:.92}
+.licz .glowny.model{border-style:dashed}
+.licz .glowny.model b{font-size:21px}
+.licz .glowny.sx{background:#E7E9E4}
+.pin.mod{border-style:dashed;opacity:.92}
+.pin.rap{box-shadow:0 0 0 3px #fff,0 0 0 6px #3E9B6B,3px 4px 0 6px rgba(60,132,156,.45)}
 /* kontakt */
 .kontakt .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
 .mail{font:400 clamp(20px,2.6vw,30px)/1.2 "Alfa Slab One",serif;overflow-wrap:anywhere;padding:20px 24px;margin:18px 0 0}
@@ -288,7 +305,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
   <div class="wrap">
     <div class="lbl">Warunki na stokach</div>
     <h2>Gdzie dziś jest śnieg?</h2>
-    <p>Pogoda i pokrywa śnieżna w najpopularniejszych ośrodkach: Polska, Austria, Włochy, Francja, Szwajcaria, Czechy i Słowacja. Wybierz kraj, kliknij kropkę na mapie albo kartę ośrodka. Otwarte trasy i kamery na żywo znajdziesz na oficjalnej stronie ośrodka (przycisk na karcie).</p>
+    <p>Realny śnieg na trasach (z oficjalnych stron ośrodków, tam gdzie da się go odczytać) i pogoda w najpopularniejszych ośrodkach: Polska, Austria, Włochy, Francja, Szwajcaria, Czechy i Słowacja. Wybierz kraj, kliknij kropkę na mapie albo kartę ośrodka. Otwarte trasy i kamery na żywo znajdziesz na oficjalnej stronie ośrodka (przycisk na karcie).</p>
     <div class="kraje" id="kraje" role="group" aria-label="Wybierz kraj"></div>
     <div class="warunki-siatka">
       <div class="mapka" id="mapa-box">
@@ -300,13 +317,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
         </div>
         <div class="mapka-ramka nakl" id="mapka"></div>
         <p class="podp">Przeciągnij, żeby przesunąć mapę po przybliżeniu. Dwuklik przybliża, Ctrl/⌘ + kółko też.</p>
-        <div class="legenda" aria-label="Legenda: śnieg na górze trasy (liczba w kropce to cm)">
+        <div class="legenda" aria-label="Legenda: śnieg (liczba w kropce to cm)">
           <span><i style="background:#C8473D"></i>poniżej 10 cm</span>
           <span><i style="background:#E9B949"></i>10–40 cm</span>
           <span><i style="background:#3E9B6B"></i>40–100 cm</span>
           <span><i style="background:#2B5FA8"></i>powyżej 100 cm</span>
           <span><i style="background:#9aa6a8"></i>brak danych</span>
-          <span style="flex-basis:100%">Liczba w kropce = cm śniegu na górze trasy (model). Mniejsza kropka = mniejszy ośrodek. ■ miasto, ▲ szczyt.</span>
+          <span style="flex-basis:100%">Liczba w kropce = cm śniegu. Zielona obwódka = raport z oficjalnej strony ośrodka (realny śnieg na trasach). Kropka przerywana i liczba z „~” = tylko model pogody (bywa niższy niż na trasie). Mniejsza kropka = mniejszy ośrodek. ■ miasto, ▲ szczyt.</span>
         </div>
         <div class="podglad" id="podglad"></div>
       </div>
@@ -326,7 +343,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
         <div class="osrodki" id="osrodki"></div>
       </div>
     </div>
-    <p class="uwaga" id="uwaga-warunki">Dane pogodowe: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0), model dla wysokości ośrodka. To prognoza modelowa, nie pomiar ze stoku: grubość śniegu może się różnić od tego, co zgłasza ośrodek (sztuczne naśnieżanie, ratrakowanie). Liczby na żywo, odświeżane co 15 minut. Mapy: Natural Earth (domena publiczna), teren z Terrain Tiles (SRTM, ETOPO1, EU-DEM © Copernicus). Przed wyjazdem zawsze sprawdź otwarte trasy u ośrodka.</p>
+    <p class="uwaga" id="uwaga-warunki"><b>Skąd te liczby.</b> „Raport ośrodka” to śnieg na trasach odczytany z oficjalnej strony ośrodka (aktualizujemy 2 razy dziennie, ok. 6:30 i 15:30; godzinę pobrania widać na karcie). Nie każdy ośrodek ma raport, który umiemy odczytać: wtedy pokazujemy tylko model pogody (<a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, CC BY 4.0, liczony na żywo). Model nie widzi sztucznego naśnieżania i ratrakowania, więc na trasie bywa go dużo więcej: 10 cm w modelu to nie to samo co 10 cm na stoku. Przed wyjazdem zawsze sprawdź otwarte trasy u ośrodka. Mapy: Natural Earth (domena publiczna), teren z Terrain Tiles (SRTM, ETOPO1, EU-DEM © Copernicus).</p>
   </div>
 </section>
 <!-- DANE_WARUNKI:START -->
@@ -655,6 +672,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
   const liczba = (v, m = 0) => v == null || isNaN(v) ? '–' : v.toFixed(m).replace('.', ',').replace(/^-0$/, '0');
   let kraje = [], k = null, pods = [], filtr = 'wszystkie', sort = 'lista', wybrany = -1;
   const dane = {};
+  let raporty = {}, rapMeta = {zaktualizowano: null, stare: 30};
+  const fmt = (a) => !a ? '' : a[0] === a[1] ? String(a[1]) : a[0] === 0 ? 'do ' + a[1] : a[0] + '–' + a[1];
+  const rapMax = (r) => !r ? null : Math.max(...[r.gora, r.dol, r.jedna].filter(Boolean).map(x => x[1]));
+  const rapTop = (r) => !r ? null : (r.gora || r.jedna || r.dol)[1];
+  const czasPl = (iso) => new Date(iso).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'});
+  const stary = (r) => !!r && (Date.now() - new Date(r.pobrano).getTime() > rapMeta.stare * 3600e3 || (r.data && Date.now() - new Date(r.data + 'T23:59:00').getTime() > 2 * 86400e3));
+  const wartoscPin = (n) => { const r = raporty[k.osrodki[n].nazwa]; if (r) return {v: rapTop(r), rap: true}; const g = pods[n] && pods[n].gora; return {v: g && g.sn != null ? g.sn : null, rap: false}; };
 
   const lacz = document.getElementById('kraje');
   const box = document.getElementById('mapa-box');
@@ -703,7 +727,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
             slonce: x.daily.sunshine_duration ? x.daily.sunshine_duration[1] / 3600 : null,
             prog: [1, 2, 3].map(j => ({dzien: x.daily.time[j], sn: x.daily.snowfall_sum[j], max: x.daily.temperature_2m_max[j], min: x.daily.temperature_2m_min[j]}))};
   }
-  const snowGora = (n) => pods[n] && pods[n].gora ? pods[n].gora.sn : null;
+  const snowGora = (n) => wartoscPin(n).v;
 
   /* ---------- mapa z powiększaniem ---------- */
   const widok = {z: 1, x: 0, y: 0};
@@ -832,6 +856,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
     const c = el('article', 'os nakl' + (o.maly ? ' maly' : ''));
     c.dataset.n = n;
     const g = s && s.gora, d = s && s.dol;
+    const r = raporty[o.nazwa];
     const gora = el('div', 'os-gora');
     const lew = el('div');
     lew.appendChild(narta(o.nazwa, n, 'duza'));
@@ -841,11 +866,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
     pr.appendChild(el('div', 'pog', g ? (kody[g.kod] || '') : ''));
     gora.append(lew, pr);
     c.appendChild(gora);
+
+    // 1) RAPORT OŚRODKA: realny śnieg na trasach z oficjalnej strony ośrodka
+    if (r) {
+      const st = stary(r);
+      const box = el('div', 'raport' + (st ? ' stary' : ''));
+      const naglowek = el('div', 'rap-gl');
+      naglowek.appendChild(el('span', 'znacz', st ? 'RAPORT OŚRODKA · STARSZY' : 'RAPORT OŚRODKA ✓'));
+      naglowek.appendChild(el('span', 'rap-czas', (r.data ? 'raport z ' + r.data.split('-').reverse().slice(0, 2).join('.') + ' · ' : '') + 'pobrano ' + czasPl(r.pobrano)));
+      box.appendChild(naglowek);
+      const l = el('div', 'licz rap');
+      if (r.gora || r.dol) {
+        l.append(kafel('na trasach, góra', fmt(r.gora) + ' cm', null, 'glowny ' + kl(r.gora ? r.gora[1] : null)),
+                 kafel('na trasach, dół', r.dol ? fmt(r.dol) + ' cm' : '–', null, 'glowny ' + kl(r.dol ? r.dol[1] : null)));
+      } else {
+        l.append(kafel('na trasach', fmt(r.jedna) + ' cm', null, 'glowny ' + kl(r.jedna[1])));
+      }
+      if (g) l.append(kafel('nowy w 24 h (model)', liczba(g.nowy, 1) + ' cm', null, 'glowny nowy'));
+      box.appendChild(l);
+      const info = [r.typ && 'śnieg: ' + r.typ, r.otwarte, r.uwaga].filter(Boolean).join(' · ');
+      if (info) box.appendChild(el('div', 'rap-info', info));
+      c.appendChild(box);
+    } else {
+      const brak = el('div', 'bez-raportu');
+      brak.appendChild(el('span', 'znacz model', 'TYLKO MODEL POGODY'));
+      brak.appendChild(el('span', null, ' Ośrodek nie udostępnia raportu, który umiemy odczytać. Na trasach bywa więcej niż w modelu (armatki, ratrakowanie).'));
+      c.appendChild(brak);
+    }
+
     if (g) {
-      const l = el('div', 'licz');
-      l.append(kafel('śnieg na górze', liczba(g.sn, 0) + ' cm', null, 'glowny ' + kl(g.sn)),
-               kafel('śnieg na dole', d ? liczba(d.sn, 0) + ' cm' : '–', null, 'glowny ' + kl(d ? d.sn : null)),
-               kafel('nowy w 24 h', liczba(g.nowy, 1) + ' cm', null, 'glowny nowy'));
+      // 2) MODEL POGODOWY: pomocniczo (przy braku raportu to jedyne liczby)
+      const l = el('div', 'licz' + (r ? ' model-maly' : ''));
+      l.append(kafel('model: śnieg na górze', liczba(g.sn, 0) + ' cm', null, 'glowny model ' + (r ? 'sx' : kl(g.sn))),
+               kafel('model: śnieg na dole', d ? liczba(d.sn, 0) + ' cm' : '–', null, 'glowny model ' + (r ? 'sx' : kl(d ? d.sn : null))));
+      if (!r) l.append(kafel('nowy w 24 h', liczba(g.nowy, 1) + ' cm', null, 'glowny nowy'));
       c.appendChild(l);
       const det = el('details', 'wiecej');
       det.appendChild(el('summary', null, 'Więcej: wiatr, izoterma, prognoza'));
@@ -865,14 +919,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
         pg.appendChild(sp);
       });
       det.appendChild(pg);
-      det.appendChild(el('p', 'drob', 'Śnieg z modelu pogodowego dla stacji dolnej i górnej; ośrodek może podawać więcej (armatki, ratrakowanie).'));
+      det.appendChild(el('p', 'drob', 'Model pogodowy (Open-Meteo) liczy śnieg naturalny dla stacji dolnej i górnej. Nie widzi sztucznego naśnieżania ani ratrakowania, więc na trasach bywa go więcej.'));
       c.appendChild(det);
-    } else {
+    } else if (!r) {
       c.appendChild(el('p', 'drob', s === undefined ? 'Wczytuję dane…' : 'Brak danych pogodowych w tej chwili. Sprawdź stronę ośrodka.'));
     }
     if (o.url) {
-      const a = el('a', 'btn ciem', 'Trasy i kamery ośrodka');
-      a.href = o.url; a.target = '_blank'; a.rel = 'noopener';
+      const a = el('a', 'btn ciem', r ? 'Źródło i kamery ośrodka' : 'Trasy i kamery ośrodka');
+      a.href = (r && r.url) || o.url; a.target = '_blank'; a.rel = 'noopener';
       c.appendChild(a);
     }
     c.addEventListener('mouseenter', () => podswietl(n));
@@ -907,11 +961,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
   function koloruj() {
     k.osrodki.forEach((o, n) => {
       const pin = plansza.querySelector('.pin[data-n="' + n + '"]');
-      const g = pods[n] && pods[n].gora;
-      pin.classList.remove('s0', 's1', 's2', 's3', 'sx');
-      pin.classList.add(kl(g ? g.sn : null));
-      pin.querySelector('.cm').textContent = g && g.sn != null ? Math.round(g.sn) : '?';
+      const w = wartoscPin(n);
+      pin.classList.remove('s0', 's1', 's2', 's3', 'sx', 'rap', 'mod');
+      pin.classList.add(kl(w.v), w.rap ? 'rap' : 'mod');
+      pin.querySelector('.cm').textContent = w.v != null ? (w.rap ? '' : '~') + Math.round(w.v) : '?';
     });
+    licznik.dataset.rap = k.osrodki.filter(o => raporty[o.nazwa]).length;
   }
 
   function odswiezListe() {
@@ -920,7 +975,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
     lista.textContent = '';
     idx.forEach(n => lista.appendChild(karta(k.osrodki[n], n, pods[n] === null && !dane[k.kod] ? undefined : pods[n])));
     for (const p of plansza.querySelectorAll('.pin')) p.classList.toggle('ukryty', !idx.includes(+p.dataset.n));
-    licznik.textContent = 'Pokazano ' + idx.length + ' z ' + k.osrodki.length + ' ośrodków';
+    licznik.textContent = 'Pokazano ' + idx.length + ' z ' + k.osrodki.length + ' ośrodków · raporty ośrodków: ' + k.osrodki.filter(o => raporty[o.nazwa]).length + (rapMeta.zaktualizowano ? ' (aktualizacja ' + czasPl(rapMeta.zaktualizowano) + ')' : '');
     if (wybrany >= 0) podswietl(wybrany);
   }
 
@@ -933,6 +988,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
     pods = k.osrodki.map(() => null);
     odswiezListe();
     try {
+      if (!rapMeta.wczytano) {
+        rapMeta.wczytano = true;
+        try {
+          const rr = await (await fetch('snieg.json?t=' + Math.floor(Date.now() / 600000))).json();
+          raporty = rr.osrodki || {}; rapMeta.zaktualizowano = rr.zaktualizowano; rapMeta.stare = rr.stare_po_godzinach || 30;
+        } catch (e) { raporty = {}; }
+      }
       if (!dane[kod]) dane[kod] = await pogoda(k);
       pods = k.osrodki.map((o, n) => ({dol: punkt(dane[kod][2 * n]), gora: punkt(dane[kod][2 * n + 1])}));
     } catch (e) { pods = k.osrodki.map(() => null); dane[kod] = dane[kod] || {}; }
